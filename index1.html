@@ -1,0 +1,90 @@
+<!-- ... existing code ... -->
+                    <span class="font-display text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">NotaBot &amp; SparkBot 3D · <span id="botMoodLabel">Sedia</span></span>
+                    </div>
+                    <p id="mascotSpeech" class="font-display font-semibold text-sm leading-snug text-slate-800 dark:text-slate-100">Hai bro! Mula menaip di bawah, tengok kami berdua keluarkan efek cahaya!</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Klik kami untuk lompat &amp; percikan turbo berganda!</p>
+<!-- ... existing code ... -->
+            // Gelang Orbit Neon
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.6 });
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.038, 16, 64), ringMat);
+            ring.rotation.x = Math.PI / 2.2;
+            ring.position.y = -0.15;
+            scene.add(ring);
+
+            // Gelang Orbit Kedua (Lebih Gempak!)
+            const ring2Mat = new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.45 });
+            const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.022, 12, 64), ring2Mat);
+            ring2.rotation.x = -Math.PI / 2.6;
+            ring2.position.y = -0.15;
+            scene.add(ring2);
+
+            // --- Robot Kedua: SparkBot (Robot Mini Pengorbit) ---
+            const miniBot = new THREE.Group();
+            scene.add(miniBot);
+
+            const miniBody = new THREE.Mesh(
+                new THREE.OctahedronGeometry(0.42, 1),
+                new THREE.MeshStandardMaterial({ color: 0xec4899, metalness: 0.55, roughness: 0.2 })
+            );
+            miniBot.add(miniBody);
+
+            const miniVisor = new THREE.Mesh(
+                new THREE.BoxGeometry(0.5, 0.22, 0.14),
+                new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.8, roughness: 0.1 })
+            );
+            miniVisor.position.set(0, 0.03, 0.36);
+            miniBot.add(miniVisor);
+
+            const miniEyeMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+            const miniEyeL = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), miniEyeMat);
+            miniEyeL.position.set(-0.12, 0.03, 0.44);
+            const miniEyeR = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), miniEyeMat);
+            miniEyeR.position.set(0.12, 0.03, 0.44);
+            miniBot.add(miniEyeL, miniEyeR);
+
+            // Sayap Mini / Thruster
+            const wingGeo = new THREE.BoxGeometry(0.12, 0.36, 0.12);
+            const wingMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.6, roughness: 0.2 });
+            const miniWingL = new THREE.Mesh(wingGeo, wingMat);
+            miniWingL.position.set(-0.48, 0, 0);
+            const miniWingR = new THREE.Mesh(wingGeo, wingMat);
+            miniWingR.position.set(0.48, 0, 0);
+            miniBot.add(miniWingL, miniWingR);
+
+            // Sistem Percikan Cahaya (Sparks) bila menulis / klik
+            const sparks = [];
+            const sparkGeo = new THREE.OctahedronGeometry(0.08, 0);
+<!-- ... existing code ... -->
+                // Putaran gelang orbit (laju bila menaip!)
+                ring.rotation.z += 0.015 + typingEnergy * 0.08;
+                ring.rotation.y = Math.sin(t * 0.9) * 0.25;
+                ring2.rotation.z -= 0.02 + typingEnergy * 0.1;
+                ring2.rotation.x = -Math.PI / 2.6 + Math.cos(t * 1.1) * 0.18;
+
+                // Animasi SparkBot (Robot Kedua mengorbit NotaBot!)
+                const orbitSpeed = 1.6 + typingEnergy * 2.5 + (botMood === 'happy' ? 1.8 : 0);
+                const orbitAngle = t * orbitSpeed;
+                miniBot.position.x = Math.cos(orbitAngle) * 1.65;
+                miniBot.position.z = Math.sin(orbitAngle) * 0.95;
+                miniBot.position.y = Math.sin(t * 3.8) * 0.35 + 0.55 + jump * 0.5;
+                miniBot.rotation.y = -orbitAngle + Math.PI / 2;
+                miniWingL.rotation.x = Math.sin(t * 14) * 0.5;
+                miniWingR.rotation.x = -Math.sin(t * 14) * 0.5;
+
+                if (botMood === 'typing') {
+                    miniEyeMat.color.setHex(0x38bdf8);
+                } else if (botMood === 'happy') {
+                    miniEyeMat.color.setHex(0x34d399);
+                } else if (botMood === 'alert') {
+                    miniEyeMat.color.setHex(0xfb7185);
+                } else {
+                    miniEyeMat.color.setHex(0xfacc15);
+                }
+
+                // Kemas kini partikel percikan
+<!-- ... existing code ... -->
+                editorModeLabel.textContent = 'Menyunting Nota';
+                saveBtnText.textContent = 'Kemas Kini';
+                cancelEditBtn.classList.remove('hidden');
+                updateStats();
+<!-- ... existing code ... -->
